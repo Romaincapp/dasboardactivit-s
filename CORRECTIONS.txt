@@ -1,0 +1,21 @@
+Non-club labels removed 2026-12-01: 10+2/6+1/8 + 1 chaque jour, 1jour seulement, Biplaces, Classe, Mono, TOTAL Gendron, Ok, Indiv, Esenca Sports, FéMA-Esenca Sport, FéMAblabla
+2026-12-01: merge Bocciabri, Les Touristes de Momignies -> Heureux Abri; drop La belle gosse, ASPH Sports; strip leading articles (le/la/les/l') from all club names.
+2026-12-01: Lions de Braine -> Sapinière
+2026-12-01: Gaty -> Mutien-Marie – Gaty
+2026-12-01: Chevreuils -> Gai Séjour
+2026-12-01: Clarine United separate; minifoot 25-26 from division sheet; 26-27 J2 added
+2026-12-01: La Clarine (ASBL Champs libres) -> Clarine
+2026-12-01: events merged: Handifoot Onhaye->Handifoot, TT Miavoye->Tennis de table, Relais vélo Winenne->Relais vélo, Zumba Le Sari->Zumba Sari
+2026-12-01: Clarine Volante -> Clarine (demande Romain). Tournoi de Boccia sans lieu laissé tel quel (Tabora ou Marchienne).
+2026-12-01: Voile 2021-22 -> Voile SNEH.
+2026-12-01: Arche Namur -> Cordée Sports.
+2026-12-01: Mutien-Marie (seul) -> Mutien-Marie – Gaty.
+2026-12-01: Andenne supprimé (pas un club, Romain).
+2026-12-01: Bistichis (seul) -> Bistichis Baulers.
+2026-12-01: Brouffyteam -> Mariembourg Santé.
+2026-12-01: Accueil -> As en voiturette.
+2026-12-01: Blanche Fontaine -> Zouaves.
+2026-12-01: Cartouches mosanes -> Accueil Mosan.
+2026-12-01: Clairval Sport -> Gringos.
+2026-12-01: Emeraude Courtine -> Bistichis Courtine.
+2026-12-01: Emeraude Baulers -> Bistichis Baulers.

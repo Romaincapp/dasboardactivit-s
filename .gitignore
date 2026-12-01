@@ -1,0 +1,8 @@
+# Exports bruts du Drive (contiennent noms, emails et téléphones) : ne jamais versionner
+dl/
+*.xlsx
+personnes.txt
+rows.json
+rows2.json
+loc-info.json
+__pycache__/
