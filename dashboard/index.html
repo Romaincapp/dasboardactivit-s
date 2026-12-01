@@ -1,0 +1,358 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.es{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.es h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.es h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.es-lede{margin:var(--cds-gap-xs) 0 0;max-width:70ch;color:var(--color-fg);font-size:var(--cds-font-size-body)}
+.es-lede b{font-variant-numeric:tabular-nums}
+.es-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.es-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-sm);align-items:end}
+.es-filters label{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.es-filters select{width:100%}
+.es-q{grid-column:1/-1}
+.es-q input{width:100%;height:40px;padding:0 12px;font:inherit;font-size:16px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.es-q input:focus{outline:2px solid color-mix(in srgb,var(--color-fg) 35%,transparent);outline-offset:1px}
+.es-reset{height:36px;padding:0 14px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);color:var(--color-fg);font:inherit;cursor:pointer}
+.es-reset:hover{border-color:var(--color-fg-muted)}
+.es-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:var(--cds-gap-sm)}
+.es-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.es-kpi .v{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1;min-height:1.1em}
+.es-kpi .l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.es-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--cds-gap-md)}
+.es-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--cds-gap-md);align-items:start}
+.es-bars{position:relative;display:grid;gap:3px;min-height:120px}
+.es-bar{display:grid;grid-template-columns:minmax(6em,38%) minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 4px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:4px}
+.es-bar:hover,.es-bar:focus-visible{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.es-bar.on{background:color-mix(in srgb,var(--color-fg) 10%,transparent)}
+.es-bar .n{font-size:var(--cds-font-size-caption);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.es-bar .t{height:14px;border-radius:2px;background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.es-bar .f{height:100%;border-radius:2px}
+.es-bar .x{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:3ch}
+.es-tip{position:absolute;pointer-events:none;z-index:5;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:var(--cds-font-size-caption);color:var(--color-fg);max-width:260px}
+.es-tip span{color:var(--cds-text-secondary)}
+.es-scroll{overflow-x:auto;max-height:560px;overflow-y:auto}
+.es table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.es th{position:sticky;top:0;background:var(--color-panel);text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.es td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.es td.num,.es th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.es tbody tr.click{cursor:pointer}
+.es tbody tr.click:hover{background:color-mix(in srgb,var(--color-fg) 5%,transparent)}
+.es-muted{color:var(--color-fg-muted)}
+.es-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:var(--cds-pad-sm) 0}
+.es details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.es details li{margin-bottom:4px}
+@media (max-width:600px){.es-bar{grid-template-columns:minmax(5em,42%) minmax(0,1fr) auto}.es td,.es th{padding:5px 4px}}
+</style>
+
+<div class="es">
+  <header id="titre">
+    <h1>Événements Esenca Sport</h1>
+    <p class="es-lede" id="resume">Sur la sélection, <b data-draw="k-insc-txt" data-source="chiffres" data-field="inscriptions" data-row="0">—</b> inscriptions de <b data-draw="k-clubs-txt" data-source="chiffres" data-field="clubs" data-row="0">—</b> clubs à <b data-draw="k-ev-txt" data-source="chiffres" data-field="evenements" data-row="0">—</b> événements. Club le plus présent : <b data-draw="k-top" data-source="chiffres" data-field="club_top" data-row="0">—</b>.</p>
+  </header>
+
+  <div class="es-filters" id="filtres">
+    <label class="es-q">Rechercher<input type="search" id="f-q" placeholder="Un club, un événement, un sport, un lieu…" autocomplete="off" aria-label="Rechercher"></label>
+    <label>Saison<select class="dash-select" id="f-saison" data-draw="f-saison" aria-label="Saison" data-source="inscriptions"></select></label>
+    <label>Sport / activité<select class="dash-select" id="f-sport" data-draw="f-sport" aria-label="Sport" data-source="inscriptions"></select></label>
+    <label>Événement<select class="dash-select" id="f-evenement" data-draw="f-evenement" aria-label="Événement" data-source="inscriptions"></select></label>
+    <label>Localité du club<select class="dash-select" id="f-localite" data-draw="f-localite" aria-label="Localité du club" data-source="inscriptions"></select></label>
+    <label>Club inscrit<select class="dash-select" id="f-club" data-draw="f-club" aria-label="Club" data-source="inscriptions"></select></label>
+    <button type="button" class="es-reset" id="f-reset">Tout afficher</button>
+  </div>
+
+  <section class="es-kpis" id="chiffres-cles">
+    <div class="es-card es-kpi"><b class="v" data-draw="k-insc" data-source="chiffres" data-field="inscriptions" data-row="0">—</b><span class="l">inscriptions de clubs</span></div>
+    <div class="es-card es-kpi"><b class="v" data-draw="k-clubs" data-source="chiffres" data-field="clubs" data-row="0">—</b><span class="l">clubs différents</span></div>
+    <div class="es-card es-kpi"><b class="v" data-draw="k-ev" data-source="chiffres" data-field="evenements" data-row="0">—</b><span class="l">événements</span></div>
+    <div class="es-card es-kpi"><b class="v" data-draw="k-eq" data-source="chiffres" data-field="equipes" data-row="0">—</b><span class="l">équipes inscrites</span></div>
+    <div class="es-card es-kpi"><b class="v" data-draw="k-pa" data-source="chiffres" data-field="participants" data-row="0">—</b><span class="l">participants annoncés</span></div>
+    <div class="es-card es-kpi"><b class="v" data-draw="k-des" data-source="chiffres" data-field="desistements" data-row="0">—</b><span class="l">désistements</span></div>
+  </section>
+
+  <div class="es-three">
+    <section class="es-card" id="par-saison">
+      <h2>Inscriptions par saison</h2>
+      <p class="es-sub">Cliquez une saison pour filtrer.</p>
+      <div class="es-bars" data-draw="ch-saison" data-source="par_saison"></div>
+    </section>
+    <section class="es-card" id="par-sport">
+      <h2>Par sport ou activité</h2>
+      <p class="es-sub">Cliquez une barre pour filtrer.</p>
+      <div class="es-bars" data-draw="ch-sport" data-source="par_sport"></div>
+    </section>
+    <section class="es-card" id="par-club">
+      <h2>Clubs les plus inscrits</h2>
+      <p class="es-sub" data-draw="club-note"></p>
+      <div class="es-bars" data-draw="ch-club" data-source="par_club"></div>
+    </section>
+  </div>
+
+  <section class="es-card" id="evenements">
+    <h2>Événements</h2>
+    <p class="es-sub">Un événement par saison, toutes manches confondues. Cliquez une ligne pour filtrer dessus.</p>
+    <div class="es-scroll">
+      <table data-source="par_evenement" data-row-key="cle">
+        <thead><tr><th data-field="saison">Saison</th><th data-field="sport">Sport</th><th data-field="evenement">Événement</th><th data-field="lieu">Lieu</th><th data-field="periode">Dates</th><th class="num" data-field="manches">Manches</th><th class="num" data-field="clubs">Clubs</th><th class="num" data-field="inscriptions">Inscr.</th><th class="num" data-field="equipes">Équipes</th><th class="num" data-field="participants">Particip.</th></tr></thead>
+        <tbody data-draw="t-ev"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="es-card" id="detail">
+    <h2>Détail des inscriptions</h2>
+    <p class="es-sub" data-draw="t-det-note">—</p>
+    <div class="es-scroll">
+      <table data-source="selection" data-row-key="id">
+        <thead><tr><th data-field="date_texte">Date</th><th data-field="evenement">Événement</th><th data-field="manche">Manche</th><th data-field="club">Club</th><th data-field="statut">Statut</th><th class="num" data-field="equipes">Équipes</th><th class="num" data-field="participants">Particip.</th></tr></thead>
+        <tbody data-draw="t-det"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>Comment ces chiffres sont comptés</summary>
+    <ul>
+      <li>Une inscription est une réponse d'un club à un formulaire d'inscription, pour une manche ou un événement. Un même club inscrit à 9 manches compte 9 inscriptions.</li>
+      <li>Les équipes et les participants sont ceux annoncés dans les formulaires (nombre déclaré ou noms listés). Beaucoup de formulaires ne demandent que l'un des deux, d'où des totaux partiels.</li>
+      <li>Les désistements sont les réponses « non, mon club ne sera pas présent » ; ils sont exclus des autres chiffres.</li>
+      <li>Les dates précédées de « ≈ » sont estimées d'après la dernière inscription reçue, faute de date dans le fichier.</li>
+      <li>Les noms de clubs ont été harmonisés (ex. « sari », « Le Sari », « Institut Kegeljan » regroupés). Les sections de Mutien-Marie (Pouly, Tournevent, Roseraie) restent séparées.</li>
+      <li>Ne sont pas comptés : les fichiers de budget, de planning, de résultats et les listes de sélection.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+{
+  const fr = d3.formatLocale({decimal: ',', thousands: ' ', grouping: [3], currency: ['', ' €']});
+  window.esFmt = (v) => (v == null || v === '' ? '—' : fr.format(',')(Math.round(v)));
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  window.esMatch = (r, q) => !q || norm([r.club, r.localite, r.evenement, r.sport, r.lieu, r.manche, r.saison].join(' ')).includes(norm(q).trim());
+  window.esKeep = (r, p, skip) => esMatch(r, p.q) && (!p.saison || skip === 'saison' || r.saison === p.saison)
+    && (!p.sport || skip === 'sport' || r.sport === p.sport)
+    && (!p.evenement || skip === 'evenement' || r.evenement === p.evenement)
+    && (!p.club || skip === 'club' || r.club === p.club)
+    && (!p.localite || skip === 'localite' || r.localite === p.localite);
+
+  dash.calc('selection', {
+    title: 'Inscriptions de la sélection',
+    description: 'Les inscriptions qui correspondent aux filtres choisis (saison, sport, événement, localité, club).',
+    inputs: ['inscriptions'],
+    fn: (inscriptions) => {
+      const p = dash.params();
+      return inscriptions.filter((r) => esMatch(r, p.q) && (!p.saison || r.saison === p.saison) && (!p.sport || r.sport === p.sport)
+        && (!p.evenement || r.evenement === p.evenement) && (!p.club || r.club === p.club) && (!p.localite || r.localite === p.localite));
+    },
+  });
+
+  dash.calc('chiffres', {
+    title: 'Chiffres clés de la sélection',
+    description: 'Inscriptions hors désistements, clubs et événements distincts, équipes et participants annoncés.',
+    inputs: ['selection'],
+    fn: (selection) => {
+      const ok = selection.filter((r) => r.statut !== 'Désisté');
+      const clubs = d3.rollups(ok.filter((r) => r.club !== '(non précisé)'), (v) => v.length, (r) => r.club).sort((a, b) => b[1] - a[1]);
+      const sum = (f) => d3.sum(ok, (r) => +r[f] || 0);
+      return [{
+        inscriptions: ok.length,
+        desistements: selection.length - ok.length,
+        clubs: clubs.length,
+        evenements: new Set(ok.map((r) => r.saison + '|' + r.evenement)).size,
+        equipes: sum('equipes'),
+        participants: sum('participants'),
+        club_top: clubs.length ? clubs[0][0] : '—',
+      }];
+    },
+  });
+
+  dash.calc('par_saison', {
+    title: 'Inscriptions par saison',
+    description: 'Inscriptions hors désistements par saison, avec les autres filtres appliqués.',
+    inputs: ['inscriptions'],
+    fn: (inscriptions) => {
+      const p = dash.params();
+      const ok = inscriptions.filter((r) => r.statut !== 'Désisté' && esMatch(r, p.q) && (!p.sport || r.sport === p.sport)
+        && (!p.evenement || r.evenement === p.evenement) && (!p.club || r.club === p.club) && (!p.localite || r.localite === p.localite));
+      return d3.rollups(ok, (v) => ({inscriptions: v.length, clubs: new Set(v.map((r) => r.club)).size, evenements: new Set(v.map((r) => r.evenement)).size}), (r) => r.saison)
+        .map(([saison, o]) => ({saison, ...o})).sort((a, b) => d3.ascending(a.saison, b.saison));
+    },
+  });
+
+  dash.calc('par_sport', {
+    title: 'Inscriptions par sport',
+    description: 'Inscriptions hors désistements par sport ou activité, avec saison et club appliqués.',
+    inputs: ['inscriptions'],
+    fn: (inscriptions) => {
+      const p = dash.params();
+      const ok = inscriptions.filter((r) => r.statut !== 'Désisté' && esMatch(r, p.q) && (!p.saison || r.saison === p.saison) && (!p.club || r.club === p.club) && (!p.localite || r.localite === p.localite));
+      return d3.rollups(ok, (v) => ({inscriptions: v.length, clubs: new Set(v.map((r) => r.club)).size}), (r) => r.sport)
+        .map(([sport, o]) => ({sport, ...o})).sort((a, b) => b.inscriptions - a.inscriptions);
+    },
+  });
+
+  dash.calc('par_club', {
+    title: 'Inscriptions par club',
+    description: 'Inscriptions hors désistements par club, avec saison, sport et événement appliqués.',
+    inputs: ['inscriptions'],
+    fn: (inscriptions) => {
+      const p = dash.params();
+      const ok = inscriptions.filter((r) => r.statut !== 'Désisté' && r.club !== '(non précisé)' && esMatch(r, p.q) && (!p.saison || r.saison === p.saison)
+        && (!p.sport || r.sport === p.sport) && (!p.evenement || r.evenement === p.evenement) && (!p.localite || r.localite === p.localite));
+      return d3.rollups(ok, (v) => ({inscriptions: v.length, evenements: new Set(v.map((r) => r.saison + '|' + r.evenement)).size}), (r) => r.club)
+        .map(([club, o]) => ({club, ...o})).sort((a, b) => b.inscriptions - a.inscriptions || d3.ascending(a.club, b.club));
+    },
+  });
+
+  dash.calc('par_evenement', {
+    title: 'Événements de la sélection',
+    description: 'Un événement par saison : manches, clubs, inscriptions, équipes et participants annoncés.',
+    inputs: ['selection'],
+    fn: (selection) => {
+      const ok = selection.filter((r) => r.statut !== 'Désisté');
+      const fmt = (s) => s.split('-').reverse().join('/');
+      return d3.rollups(ok, (v) => {
+        const dates = v.map((r) => r.date).filter(Boolean).sort();
+        const approx = v.every((r) => r.date_approx !== false);
+        const per = !dates.length ? '' : (approx ? '≈ ' : '') + (dates[0] === dates[dates.length - 1] ? fmt(dates[0]) : fmt(dates[0]) + ' → ' + fmt(dates[dates.length - 1]));
+        return {saison: v[0].saison, sport: v[0].sport, evenement: v[0].evenement, lieu: v[0].lieu, periode: per, debut: dates[0] || '',
+          manches: new Set(v.map((r) => r.manche + '|' + r.date)).size, clubs: new Set(v.map((r) => r.club)).size, inscriptions: v.length,
+          equipes: d3.sum(v, (r) => +r.equipes || 0) || null, participants: d3.sum(v, (r) => +r.participants || 0) || null};
+      }, (r) => r.saison + ' · ' + r.evenement)
+        .map(([cle, o]) => ({cle, ...o})).sort((a, b) => d3.descending(a.saison, b.saison) || d3.descending(a.debut, b.debut) || d3.ascending(a.evenement, b.evenement));
+    },
+  });
+}
+</script>
+
+<script>
+{
+  const enc = (s) => String(s).replace(/[%&=,]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+  window.esEnc = enc;
+
+  // Filter dropdowns
+  const opts = (sel, name, all, values) => {
+    const p = dash.params();
+    sel.replaceChildren(new Option(all, ''), ...values.map((v) => new Option(v, v)));
+    sel.value = p[name] && values.includes(p[name]) ? p[name] : '';
+    sel.onchange = () => {
+      const next = {[name]: sel.value || null};
+      if (name === 'sport' || name === 'saison') { const cur = dash.params().evenement; if (cur && sel.value) next.evenement = null; }
+      if (name === 'localite' && sel.value && dash.params().club) next.club = null;
+      dash.setParams(next);
+    };
+  };
+  const rowsFor = (skip) => { const g = dash.data('inscriptions'); const p = dash.params(); return g.status === 'ok' ? g.data.filter((r) => esKeep(r, p, skip)) : []; };
+  const uniq = (rows, f, cmp) => Array.from(new Set(rows.map((r) => r[f]))).sort(cmp || ((a, b) => a.localeCompare(b, 'fr')));
+  dash.draw('f-saison', (sel) => opts(sel, 'saison', 'Toutes les saisons', uniq(rowsFor('saison'), 'saison', (a, b) => d3.descending(a, b))));
+  dash.draw('f-sport', (sel) => opts(sel, 'sport', 'Tous les sports', uniq(rowsFor('sport'), 'sport')));
+  dash.draw('f-evenement', (sel) => opts(sel, 'evenement', 'Tous les événements', uniq(rowsFor('evenement'), 'evenement')));
+  dash.draw('f-localite', (sel) => opts(sel, 'localite', 'Toutes les localités', uniq(rowsFor('localite'), 'localite').filter(Boolean)));
+  dash.draw('f-club', (sel) => opts(sel, 'club', 'Tous les clubs', uniq(rowsFor('club'), 'club').filter((c) => c !== '(non précisé)')));
+
+  document.querySelectorAll('#f-reset').forEach((b) => b.addEventListener('click', () => {
+    dash.resetParams();
+    document.querySelectorAll('#f-q').forEach((i) => { i.value = ''; });
+  }));
+  document.querySelectorAll('#f-q').forEach((inp) => {
+    let t;
+    inp.value = dash.params().q || '';
+    inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => dash.setParams({q: inp.value.trim() || null}), 250); });
+    dash.onData(() => { if (document.activeElement !== inp) inp.value = dash.params().q || ''; });
+  });
+
+  // Key figures
+  const kpi = (name, field, short) => dash.draw(name, (el) => {
+    const c = dash.data('chiffres');
+    if (c.status !== 'ok' || !c.data || !c.data[0]) { el.textContent = '—'; el.classList.toggle('dash-skeleton', c.status === 'loading'); return; }
+    el.classList.remove('dash-skeleton');
+    const v = c.data[0][field];
+    el.textContent = field === 'club_top' ? v : (v ? esFmt(v) : (field === 'equipes' || field === 'participants' ? '—' : '0'));
+  });
+  [['k-insc', 'inscriptions'], ['k-clubs', 'clubs'], ['k-ev', 'evenements'], ['k-eq', 'equipes'], ['k-pa', 'participants'], ['k-des', 'desistements'],
+   ['k-insc-txt', 'inscriptions'], ['k-clubs-txt', 'clubs'], ['k-ev-txt', 'evenements'], ['k-top', 'club_top']].forEach(([n, f]) => kpi(n, f));
+
+  // Horizontal bars in HTML, with a tooltip inside the drawing
+  window.esBars = (el, id, rows, o) => {
+    if (!rows) { el.replaceChildren(); const e = document.createElement('p'); e.className = 'es-empty'; e.textContent = o.msg || '—'; el.append(e); return; }
+    if (!rows.length) { el.replaceChildren(); const e = document.createElement('p'); e.className = 'es-empty'; e.textContent = 'Aucune inscription pour cette sélection.'; el.append(e); return; }
+    const max = d3.max(rows, (r) => r.inscriptions) || 1;
+    const p = dash.params();
+    const tip = document.createElement('div'); tip.className = 'es-tip'; tip.hidden = true;
+    const kids = rows.map((r, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'es-bar' + (p[o.key] === r[o.key] ? ' on' : '');
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = r[o.key];
+      const t = document.createElement('span'); t.className = 't';
+      const f = document.createElement('span'); f.className = 'f'; f.style.width = (100 * r.inscriptions / max).toFixed(1) + '%'; f.style.background = dash.colors[0];
+      t.append(f);
+      const x = document.createElement('span'); x.className = 'x'; x.textContent = esFmt(r.inscriptions);
+      x.dataset.source = id; x.dataset.field = 'inscriptions'; x.dataset.where = o.key + '=' + esEnc(r[o.key]);
+      b.append(n, t, x);
+      b.setAttribute('aria-label', r[o.key] + ' : ' + r.inscriptions + ' inscriptions');
+      b.onclick = () => dash.setParams({[o.key]: p[o.key] === r[o.key] ? null : r[o.key]});
+      b.onmouseenter = () => {
+        tip.replaceChildren();
+        const h = document.createElement('b'); h.textContent = r[o.key];
+        const s = document.createElement('div'); s.textContent = o.tip(r);
+        tip.append(h, s); tip.hidden = false;
+        const top = b.offsetTop + b.offsetHeight + 4; tip.style.top = top + 'px'; tip.style.left = Math.min(b.offsetLeft + n.offsetWidth, el.clientWidth - 200) + 'px';
+      };
+      b.onmouseleave = () => { tip.hidden = true; };
+      return b;
+    });
+    el.replaceChildren(...kids, tip);
+  };
+  const bars = (name, id, key, tip, limit) => dash.draw(name, (el) => {
+    const g = dash.data(id);
+    if (g.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    if (g.status !== 'ok') return esBars(el, id, null, {msg: g.status === 'error' ? 'Ce graphique n’a pas pu être chargé.' : '—'});
+    esBars(el, id, limit ? g.data.slice(0, limit) : g.data, {key, tip});
+  });
+  bars('ch-saison', 'par_saison', 'saison', (r) => `${esFmt(r.inscriptions)} inscriptions · ${esFmt(r.clubs)} clubs · ${esFmt(r.evenements)} événements`);
+  bars('ch-sport', 'par_sport', 'sport', (r) => `${esFmt(r.inscriptions)} inscriptions · ${esFmt(r.clubs)} clubs`, 12);
+  bars('ch-club', 'par_club', 'club', (r) => `${esFmt(r.inscriptions)} inscriptions à ${esFmt(r.evenements)} événements`, 10);
+  dash.draw('club-note', (el) => {
+    const p = dash.params();
+    const f = [p.saison, p.sport, p.evenement, p.localite, p.q ? '« ' + p.q + ' »' : ''].filter(Boolean);
+    el.textContent = f.length ? 'Top 10 pour : ' + f.join(' · ') + '.' : 'Top 10, toutes saisons et activités. Choisissez un filtre pour l’adapter.';
+  });
+
+  // Tables
+  const cell = (tr, v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v == null || v === '' ? '—' : v; tr.append(td); };
+  const msgRow = (tb, n, txt) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = n; td.className = 'es-empty'; td.textContent = txt; tr.append(td); tb.replaceChildren(tr); };
+  dash.draw('t-ev', (tb) => {
+    const g = dash.data('par_evenement');
+    if (g.status === 'loading') return msgRow(tb, 10, 'Chargement…');
+    if (g.status !== 'ok') return msgRow(tb, 10, g.status === 'error' ? 'Ce tableau n’a pas pu être chargé.' : '—');
+    if (!g.data.length) return msgRow(tb, 10, 'Aucun événement pour cette sélection.');
+    tb.replaceChildren(...g.data.map((r) => {
+      const tr = document.createElement('tr'); tr.className = 'click'; tr.dataset.key = esEnc(r.cle);
+      cell(tr, r.saison); cell(tr, r.sport); cell(tr, r.evenement); cell(tr, r.lieu); cell(tr, r.periode);
+      cell(tr, esFmt(r.manches), 'num'); cell(tr, esFmt(r.clubs), 'num'); cell(tr, esFmt(r.inscriptions), 'num'); cell(tr, esFmt(r.equipes), 'num'); cell(tr, esFmt(r.participants), 'num');
+      tr.onclick = () => dash.setParams({saison: r.saison, sport: r.sport, evenement: r.evenement});
+      return tr;
+    }));
+  });
+  const LIMIT = 400;
+  dash.draw('t-det', (tb) => {
+    const g = dash.data('selection');
+    if (g.status === 'loading') return msgRow(tb, 7, 'Chargement…');
+    if (g.status !== 'ok') return msgRow(tb, 7, g.status === 'error' ? 'Ce tableau n’a pas pu être chargé.' : '—');
+    if (!g.data.length) return msgRow(tb, 7, 'Aucune inscription pour cette sélection.');
+    const rows = g.data.slice().sort((a, b) => d3.descending(a.date, b.date) || d3.ascending(a.evenement, b.evenement) || d3.ascending(a.club, b.club)).slice(0, LIMIT);
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = esEnc(r.id);
+      cell(tr, r.date_texte); cell(tr, r.evenement + (r.lieu && r.lieu !== '—' && !r.evenement.includes(r.lieu) ? ' (' + r.lieu + ')' : '')); cell(tr, r.manche); cell(tr, r.club);
+      cell(tr, r.statut, r.statut === 'Désisté' ? 'es-muted' : ''); cell(tr, esFmt(r.equipes), 'num'); cell(tr, esFmt(r.participants), 'num');
+      return tr;
+    }));
+  });
+  dash.draw('t-det-note', (el) => {
+    const g = dash.data('selection');
+    if (g.status !== 'ok') { el.textContent = '—'; return; }
+    const n = g.data.length;
+    el.textContent = n > LIMIT ? `Les ${esFmt(LIMIT)} plus récentes sur ${esFmt(n)}, désistements compris. Filtrez par club ou événement pour tout voir, ou téléchargez la liste complète depuis Sources.` : `${esFmt(n)} inscription${n > 1 ? 's' : ''}, désistements compris, de la plus récente à la plus ancienne.`;
+  });
+}
+</script>
